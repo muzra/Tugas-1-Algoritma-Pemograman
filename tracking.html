@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tracking SITTA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    input, button {
+      margin-top: 5px;
+      padding: 8px;
+    }
+    hr { margin: 25px 0; }
+    #hasilTracking, #hasilDO p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>Tracking SITTA</h1>
+  <a href="dashboard.html">Kembali ke Dashboard</a>
+  <hr>
+
+  <!-- Bagian Tracking Buku -->
+  <h2>Tracking Bahan Ajar</h2>
+  <label for="isbn">Masukkan ISBN Buku:</label><br>
+  <input id="isbn" type="text" placeholder="Contoh: 978-001">
+  <button id="btnCariBuku">Cari Buku</button>
+
+  <h3>Hasil Tracking Buku:</h3>
+  <div id="hasilTracking"></div>
+
+  <hr>
+
+  <!-- Bagian Tracking DO -->
+  <h2>Tracking Delivery Order</h2>
+  <label for="noDO">Masukkan Nomor DO:</label><br>
+  <input id="noDO" type="text" placeholder="Contoh: DO-1001">
+  <button id="btnCariDO">Cari DO</button>
+
+  <h3>Hasil Tracking DO:</h3>
+  <div id="hasilDO"></div>
+
+  <script src="data.js"></script>
+  <script>
+    // === BAGIAN TRACKING BUKU ===
+    const isbnInput = document.getElementById('isbn');
+    const btnCariBuku = document.getElementById('btnCariBuku');
+    const hasilTracking = document.getElementById('hasilTracking');
+
+    btnCariBuku.addEventListener('click', () => {
+      const isbn = isbnInput.value.trim();
+      if (!isbn) {
+        hasilTracking.innerHTML = '<p style="color:red;">Silakan masukkan ISBN terlebih dahulu.</p>';
+        return;
+      }
+
+      const buku = dataBahanAjar.find(item => item.isbn === isbn);
+      if (!buku) {
+        hasilTracking.innerHTML = '<p style="color:red;">Data bahan ajar tidak ditemukan.</p>';
+      } else {
+        hasilTracking.innerHTML = `
+          <p><strong>ISBN:</strong> ${buku.isbn}</p>
+          <p><strong>Judul:</strong> ${buku.judul}</p>
+          <p><strong>Pengarang:</strong> ${buku.pengarang}</p>
+          <p><strong>Stok tersedia:</strong> ${buku.stok}</p>
+        `;
+      }
+    });
+
+    // === BAGIAN TRACKING DO ===
+    const noDOInput = document.getElementById('noDO');
+    const btnCariDO = document.getElementById('btnCariDO');
+    const hasilDO = document.getElementById('hasilDO');
+
+    btnCariDO.addEventListener('click', () => {
+      const nomor = noDOInput.value.trim();
+      if (!nomor) {
+        hasilDO.innerHTML = '<p style="color:red;">Silakan masukkan nomor DO terlebih dahulu.</p>';
+        return;
+      }
+
+      const doData = dataDO.find(item => item.do === nomor);
+      if (!doData) {
+        hasilDO.innerHTML = '<p style="color:red;">Data Delivery Order tidak ditemukan.</p>';
+      } else {
+        hasilDO.innerHTML = `
+          <p><strong>No DO:</strong> ${doData.do}</p>
+          <p><strong>Nama:</strong> ${doData.nama}</p>
+          <p><strong>Tanggal:</strong> ${doData.tanggal}</p>
+          <p><strong>Ekspedisi:</strong> ${doData.ekspedisi}</p>
+          <p><strong>Jenis:</strong> ${doData.jenis}</p>
+          <p><strong>Total:</strong> Rp${doData.total.toLocaleString('id-ID')}</p>
+          <p><strong>Status Pengiriman:</strong> ${doData.statusPct}% selesai</p>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
+
